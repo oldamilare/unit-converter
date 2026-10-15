@@ -1,0 +1,68 @@
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  color: #1c1c1c;
+  background: #f4f4f1;
+  line-height: 1.5;
+}
+
+header, main {
+  max-width: 34rem;
+  margin: 0 auto;
+  padding: 0 1rem;
+}
+
+header { padding-top: 2rem; }
+h1 { font-size: 1.5rem; margin: 0 0 1rem; }
+h2 { font-size: 1.2rem; margin: 1.5rem 0 1rem; }
+
+nav { display: flex; gap: 0.25rem; border-bottom: 1px solid #cfcfc8; }
+nav a {
+  padding: 0.5rem 1rem;
+  color: #444;
+  text-decoration: none;
+  border-bottom: 2px solid transparent;
+  margin-bottom: -1px;
+}
+nav a:hover { color: #000; }
+nav a[aria-current="page"] { color: #000; font-weight: 600; border-bottom-color: #1c1c1c; }
+
+form {
+  background: #fff;
+  border: 1px solid #dcdcd5;
+  border-radius: 6px;
+  padding: 1.25rem;
+}
+
+label { display: block; font-size: 0.9rem; font-weight: 600; margin-bottom: 0.25rem; }
+
+input, select, button { font: inherit; }
+input, select {
+  width: 100%;
+  padding: 0.5rem 0.6rem;
+  border: 1px solid #b9b9b0;
+  border-radius: 4px;
+  background: #fff;
+}
+
+.units { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; margin: 1rem 0; }
+
+button {
+  padding: 0.55rem 1.4rem;
+  color: #fff;
+  background: #1c1c1c;
+  border: 0;
+  border-radius: 4px;
+  cursor: pointer;
+}
+button:hover { background: #000; }
+
+.result, .error { margin-top: 1.25rem; padding: 0.9rem 1rem; border-radius: 4px; }
+.result { font-size: 1.15rem; background: #e6f0e6; border: 1px solid #b7d3b7; }
+.error { background: #f8e5e3; border: 1px solid #e0b4af; }
+
+@media (max-width: 30rem) {
+  .units { grid-template-columns: 1fr; }
+}

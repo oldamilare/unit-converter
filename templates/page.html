@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{{.Current.Title}} converter</title>
+  <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+  <header>
+    <h1>Unit Converter</h1>
+    <nav>
+      {{range .Categories}}<a href="/{{.Slug}}"{{if eq .Slug $.Current.Slug}} aria-current="page"{{end}}>{{.Title}}</a>
+      {{end}}
+    </nav>
+  </header>
+
+  <main>
+    <h2>{{.Current.Title}}</h2>
+
+    <form method="post" target="_self">
+      <label for="value">Value</label>
+      <input id="value" name="value" type="number" step="any" value="{{.Value}}" required autofocus>
+
+      <div class="units">
+        <div>
+          <label for="from">From</label>
+          <select id="from" name="from">
+            {{range .Current.Units}}<option value="{{.Key}}"{{if eq .Key $.From}} selected{{end}}>{{.Label}}</option>
+            {{end}}
+          </select>
+        </div>
+        <div>
+          <label for="to">To</label>
+          <select id="to" name="to">
+            {{range .Current.Units}}<option value="{{.Key}}"{{if eq .Key $.To}} selected{{end}}>{{.Label}}</option>
+            {{end}}
+          </select>
+        </div>
+      </div>
+
+      <button type="submit">Convert</button>
+    </form>
+
+    {{if .Error}}<p class="error" role="alert">{{.Error}}</p>{{end}}
+    {{if .Result}}<p class="result" role="status">{{.Result}}</p>{{end}}
+  </main>
+</body>
+</html>
